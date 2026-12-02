@@ -72,5 +72,6 @@ This is a documented disassembly of The Legend of Zelda: Oracle of Ages and Orac
 - Keep address, bank, symbol, and compression claims tied to reproducible disassembly or source evidence. Treat names inferred from behavior as hypotheses until validated.
 
 ## Upstream/dependency scope
+Verified GitHub fork metadata: parent/source repository is `Stewmath/oracles-disasm`.
 
 This disassembly fork derives from the Oracle of Ages/Seasons project lineage. Verify the actual parent and linked disassembly/toolchain sources; preserve supported ROM revisions and do not infer JP/EU support.
