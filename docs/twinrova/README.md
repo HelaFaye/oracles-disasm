@@ -29,6 +29,13 @@ model will be considered only after the Seasons adapter is established.
 **No Oracle room has been claimed as voxelized yet.** The current checks
 validate source inputs and the generic mesh primitive, not geometry quality.
 
+The shared object-presentation API is also vendored from Picori at
+`tools/twinrova/object_model.py`. It defines stable adapter-namespaced
+identities, a versioned manifest, and global/per-object default-off relief
+selection between prebuilt mesh references. It does not discover Oracle
+objects or generate relief geometry. See
+[03 — Shared geometry base](03-shared-geometry-base.md).
+
 The shared geometry contract is deliberately limited to Picori's
 height/rise-field-to-textured-quad builder. The two repositories carry
 matching ROM-free conformance assertions for world/texture origins and UVs,
