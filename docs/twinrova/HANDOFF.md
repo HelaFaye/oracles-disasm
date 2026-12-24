@@ -148,9 +148,9 @@ parity.
   Picori's TMC-specific tile/object/level logic and GBA projection remain
   Picori-owned; Oracle state decoding, graphics/palette reconstruction,
   collision interpretation, and GBC projection remain Twinrova-owned.
-- Object-level relief is specified as a future, reversible, default-off
-  presentation layer. It is not implemented, and no Oracle room has been
-  rendered or voxelized.
+- The shared schema-v1 object-presentation/relief selector is implemented
+  and provenance-pinned to Picori, but no Oracle object records or relief
+  meshes/UI exist. No Oracle room has been rendered or voxelized.
 - No standalone shared-core repository or runtime dependency was created.
   Extraction is deferred until both projects demonstrate a stable need for
   more than the current common primitive.
@@ -176,10 +176,10 @@ parity.
 - The shared mesh pin remains Picori commit
   `c9427e0ac4266cf7944666989dd3587943e4fbe2` / blob
   `f7c8aa9283a95f8bbe58dde815984d2d36584aec`.
-- Per-object relief remains a documented, default-off presentation contract,
-  not an implemented feature. Do not invent or adopt an object model for
-  Twinrova until the Oracle 2D reconstruction and first accepted geometry
-  exist.
+- The presentation selector exists, but Oracle object IDs and relief assets
+  must wait for original 2D image parity, verified Oracle object semantics,
+  and accepted base geometry. Do not derive durable object IDs from decoder
+  metatile indexes or transient viewer labels.
 
 ## Documentation alignment handoff (2026-12-24)
 
