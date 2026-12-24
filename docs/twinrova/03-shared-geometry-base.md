@@ -86,6 +86,24 @@ until a second reusable operation or the object/relief interface has been
 proven in both consumers. At that point, extract only game-neutral code and
 fixtures, then migrate both projects to the same exact core revision.
 
+## Shared conformance suite
+
+Twinrova mirrors Picori's ROM-free mesh conformance vectors in
+`tools/twinrova/test_mesh_contract.py`. The matching Picori tests are in
+`tools/tests/test_vox_mesh_contract.py`. Both consumers exercise the same
+three cases:
+
+- flat 2×2 surface with independent world/texture origins, face ordering,
+  and texel-center UVs;
+- a raised row with back and floor closure faces;
+- an `open_` mask that suppresses closure while preserving primary quads.
+
+Change both suites together when the shared contract changes. The tests
+exercise only the low-level surface builder; they do not prove Oracle image
+parity, collision classification, accepted room geometry, relief behavior,
+or renderer integration. The Twinrova workflow discovers the new test
+automatically through its existing `test_*.py` pattern.
+
 ## Tests and limitations
 
 - Twinrova's synthetic mesh tests cover basic quads, origins, UVs, and
