@@ -98,5 +98,11 @@
   data and semantics remain Twinrova-owned.
 - This is the architecture/bootstrap stage only: the room decoder still does
   not emit a GBC image or geometry field; no per-object relief code/UI exists.
-- CI for the alignment commit is pending and must be recorded in the handoff
-  after the branch-head run completes.
+- Alignment commit `ca1d3d1ce7db2b8c8c98f26879849e4664d095a6` passed
+  [Twinrova CI run #41](https://github.com/HelaFaye/oracles-disasm/actions/runs/51639286730):
+  the source audit passed and all 23 tests passed, including the three new
+  mesh-provenance checks.
+- Picori's contract/documentation commit `fa03d541280b34806f378ddd0d9597c4184fd9c6`
+  passed [projection workflow run #5](https://github.com/HelaFaye/tmc/actions/runs/51639151538).
+- The implementation and provenance test are unchanged after the validated
+  alignment commit; a subsequent handoff-only update records these results.

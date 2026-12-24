@@ -126,3 +126,31 @@ parity.
 - Do not assume Picori's GBA projection scale or Four Swords' camera directly
   describes Oracle's Game Boy Color projection.
 - Do not modify assembly/runtime behavior in this tooling workstream.
+
+
+## Shared-base alignment (2026-12-24)
+
+- Picori's canonical contract is
+  [`docs/vr/15-shared-geometry-core.md`](https://github.com/HelaFaye/tmc/blob/vr/docs/vr/15-shared-geometry-core.md);
+  Twinrova's consumer contract is `docs/twinrova/03-shared-geometry-base.md`.
+- Picori branch `vr` documentation commit:
+  `fa03d541280b34806f378ddd0d9597c4184fd9c6`. Its projection/mesh workflow
+  [run #5 passed](https://github.com/HelaFaye/tmc/actions/runs/51639151538).
+- Twinrova alignment commit:
+  `ca1d3d1ce7db2b8c8c98f26879849e4664d095a6`. Its
+  [CI run #41 passed](https://github.com/HelaFaye/oracles-disasm/actions/runs/51639286730):
+  ROM-free source audit passed and all 23 tests passed, including the new
+  provenance checks.
+- The pinned mesh implementation body is unchanged and byte-for-byte
+  identical to Picori's reviewed source after its attribution header is
+  removed. The tests now detect local drift from that pinned body.
+- The shared layer remains limited to low-level surface mesh construction.
+  Picori's TMC-specific tile/object/level logic and GBA projection remain
+  Picori-owned; Oracle state decoding, graphics/palette reconstruction,
+  collision interpretation, and GBC projection remain Twinrova-owned.
+- Object-level relief is specified as a future, reversible, default-off
+  presentation layer. It is not implemented, and no Oracle room has been
+  rendered or voxelized.
+- No standalone shared-core repository or runtime dependency was created.
+  Extraction is deferred until both projects demonstrate a stable need for
+  more than the current common primitive.
