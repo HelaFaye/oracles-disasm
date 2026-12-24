@@ -18,29 +18,62 @@
   GPL-3.0-or-later notice, and license text.
 - Added `.github/workflows/twinrova-source-audit.yml`.
 - Added the Twinrova blueprint and source-data contract.
+- Added `tools/twinrova/room_decoder.py`, which parses room layouts,
+  per-room tileset assignments, group-0 room-pack defaults, four-way seasonal
+  tileset records, mapping records, collision bytes, simple flag-gated
+  single-tile edits, and room GFX handler identifiers. It emits a deterministic
+  JSON manifest with source SHA-256 hashes.
+- Added decoder tests for small/large layout shapes, large-room padding,
+  seasonal records, season table validity, mapping/attribute/collision
+  expansion, flag-gated substitutions, fail-closed room-specific handlers,
+  aliased assembly labels, and the committed room 0x0067.
+- Corrected room filenames to use the two-digit group prefix used by the
+  repository (for example `room0067.bin`), and taught the parser to handle
+  consecutive assembly labels which alias the following data block.
 
 ## Verified
 
-- [Twinrova source-audit workflow](https://github.com/HelaFaye/oracles-disasm/actions/runs/51631746415) passed on head `b7285e9753174ac00c8a75737244b0f8dd93739d`.
-- Source inventory: 1,280 small rooms, 428 large rooms, 51 mapping/collision pairs, and 30 room-pack season values covering all four encoded seasons.
-- All nine ROM-free tests passed: six source-corpus checks and three mesh-core checks.
-- The first mesh test run failed because fixture coordinates did not match Picori's actual vertex ordering. The fixture was corrected; the vendored mesh implementation was not changed.
-- No retail ROM is required for these tests.
-- No room image, generated mesh output, or ROM-derived capture has been added.
+- The initial decoder CI run exposed the room filename prefix bug. That was
+  corrected; the subsequent run passed all 18 tests.
+- The subsequent alias-table parsing change has its own regression test.
+  The latest branch-head CI run is recorded in the handoff once complete.
+- The real committed room integration test resolves group 0 / room 0x0067 as
+  a 10×8 room; room pack 0x14 (decimal 20); default season Spring (0); seasonal
+  tileset definition 0; mapping set 0; and room GFX handler 0x09.
+- For each of the room's 80 metatiles, the decoder emits four subtile tile
+  indices, four per-subtile attributes, and the matching metatile collision
+  byte.
+- The source audit reports 1,280 small rooms, 428 large rooms, 51 matching
+  mapping/collision pairs, and 30 room-pack season entries covering 0..3.
+- No retail ROM, original-game capture, rendered room image, or voxel mesh was
+  added to the repository.
 
-## Not yet implemented
+## Current decoder boundary
 
-- Oracle room layout/tileset/GFX/palette decoder.
-- Original 2D room reconstruction and exact image/palette verification.
-- Collision semantic expansion and the Oracle-specific height solver.
-- Projection calibration and turned-view real-room review.
-- Any runtime renderer or game-state capture path.
+- This is a deterministic room/metatile source manifest, not an indexed-color
+  room renderer. The source graphics have not been assembled into runtime VRAM
+  tile slots and GBC palettes have not been reconstructed.
+- Seasonal tileset definitions are currently supported; non-seasonal
+  definitions fail closed.
+- The decoder applies simple single-tile table edits when the caller supplies
+  room flags. It does not simulate global event flags, room-specific assembly
+  tile routines, animal-companion variants, or dynamic loader state.
+- Room GFX handler IDs are reported, not executed. Room 0x0067's handler 0x09
+  loads scent-tree graphics; its overlay is not part of the decoded manifest.
+- Collision bytes are preserved as source data. No collision taxonomy or
+  height inference is claimed.
+- No Oracle room has been claimed as voxelized.
 
-## Immediate next step
+## Next milestone: reconstruct the original 2D room
 
-Implement a deterministic, headless **Oracle of Seasons room-state decoder**
-for one named room using the committed small/large layout, tileset assignment,
-mapping/collision, GFX header, and palette sources. Its output should be a
-synthetic-free local PNG or raw indexed image plus a machine-readable manifest
-of the complete room-state key. Do not begin voxel height fitting until the
-original 2D output is correct.
+1. Trace GFX header parsing and decompression into runtime VRAM tile slots.
+2. Resolve the active unique-GFX payload and the room 0x0067 scent-tree
+   graphics overlay.
+3. Parse the palette header/data path, including GBC palette attributes and
+   hardware color conversion.
+4. Render a deterministic 160×128 room image for group 0 / room 0x0067 after
+   verifying the exact visible viewport and tile ordering against source code.
+5. Compare locally against a capture from a verified US ROM in an appropriate
+   Game Boy Color emulator. Keep ROMs and captures out of Git.
+6. Only after image parity, classify collision semantics and begin height
+   fitting with Picori's geometry core.
