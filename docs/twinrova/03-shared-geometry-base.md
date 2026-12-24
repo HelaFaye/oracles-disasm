@@ -177,16 +177,25 @@ They use synthetic mesh references and do not claim any Oracle relief output.
 
 ## Verification status
 
-The current conformance tests are
-`tools/twinrova/test_mesh_contract.py` and Picori's
-`tools/tests/test_vox_mesh_contract.py`. Their assertion bodies are
-byte-identical. Twinrova branch-head workflow run
-[#55](https://github.com/HelaFaye/oracles-disasm/actions/runs/51641849703)
-passed on commit `37f574a148192b55601f49fcd702a25cb8a643a9`, with the source
-audit and all 26 tests passing. Picori's six-test projection/mesh workflow
-[#11](https://github.com/HelaFaye/tmc/actions/runs/51640793127) passed on
-commit `65de42e898057d229c8f0ff134c0b13b0f413f40`; the subsequent Picori
-commit recorded the already-fixed test import failure.
+The mirrored mesh assertions are in
+`tools/twinrova/test_mesh_contract.py` and
+Picori's `tools/tests/test_vox_mesh_contract.py`. The mirrored
+object-presentation assertions are in
+`tools/twinrova/test_object_model.py` and
+Picori's `tools/tests/test_vox_object_model.py`.
+
+Current branch-head verification:
+- Picori `80162c17a304b4c4ff6349fd216519468dc6310f`:
+  [workflow run #38 passed](https://github.com/HelaFaye/tmc/actions/runs/51644685120),
+  all 15 ROM-free projection, mesh, and object-presentation tests.
+- Twinrova `d1012f3c5dbf55392f03f3d01bb1d28bc549b8f2`:
+  [workflow run #80 passed](https://github.com/HelaFaye/oracles-disasm/actions/runs/51644897341),
+  Seasons source audit plus all 37 tests, including both provenance checks
+  and schema-v1 object-presentation tests.
+
+These runs validate the shared metadata/selection API and existing synthetic
+mesh contract only. They do not establish Oracle 2D image parity, accepted
+Oracle objects, or generated relief geometry.
 
 ## Tests and limitations
 
