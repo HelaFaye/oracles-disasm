@@ -55,6 +55,7 @@ while):
 
 Other notable branches (not necessarily maintained):
 
+- voxel: Project Twinrova — Oracle of Seasons voxel reconstruction tooling; see [docs/twinrova](docs/twinrova/README.md).
 - vwf: Variable-width font hack
 
 In order to keep track of which patches are applied to a particular branch I'm
