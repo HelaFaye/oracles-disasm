@@ -126,6 +126,10 @@ class RoomLayoutDecoderTests(unittest.TestCase):
         )
         return root
 
+    def test_nonexistent_room_layout_group_seven_is_rejected(self):
+        with self.assertRaisesRegex(DecodeError, "group must be in 0..7"):
+            decode_room(ROOT, 7, 0x67)
+
     def test_aliased_assembly_labels_share_the_following_data_block(self):
         source = (
             "singleTileChangeGroup2Data:\n"
