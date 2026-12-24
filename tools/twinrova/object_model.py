@@ -1,6 +1,7 @@
 # Copyright (C) 2026 Project Twinrova contributors
 #
-# This file is vendored from Project Picori's tools/vox/object_model.py.
+# Vendored from Project Picori commit 72d19e038dfb55255522d9cfed26f7520546ded3
+# Original blob: 5c8b72b040a179ea9b35a506072a706f34c0e4af
 # See NOTICE.md and COPYING for attribution and license terms.
 
 """Game-neutral stable object presentation and optional relief selection.
