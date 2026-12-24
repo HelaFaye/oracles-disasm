@@ -85,12 +85,14 @@ and a first accepted room geometry.
 
 ## Distribution and extraction decision
 
-Picori remains the canonical source for the current primitive; Twinrova
-keeps its license-preserving pinned copy. Do not add a floating dependency
-on the full TMC repository. Do not create a standalone shared repository
-until a second reusable operation or the object/relief interface has been
-proven in both consumers. At that point, extract only game-neutral code and
-fixtures, then migrate both projects to the same exact core revision.
+Picori is the canonical source for the low-level mesh primitive and the
+object-presentation API. Twinrova keeps exact, license-preserving pinned copies
+with provenance tests. Do not add a floating dependency on the full TMC
+repository. The two game-neutral operations now have mirrored synthetic
+conformance tests, but neither has yet been exercised with accepted Oracle
+object geometry. Consider a standalone shared repository only after both
+adapters consume these APIs using real, stable object instances; preserve
+exact source revisions and migrate with reviewed diffs.
 
 ## Shared conformance suite
 
@@ -109,6 +111,47 @@ exercise only the low-level surface builder; they do not prove Oracle image
 parity, collision classification, accepted room geometry, relief behavior,
 or renderer integration. The Twinrova workflow discovers the new test
 automatically through its existing `test_*.py` pattern.
+
+## Shared object identity and relief presentation API (schema v1)
+
+The second game-neutral operation is Picori's
+`tools/vox/object_model.py`, vendored here as
+`tools/twinrova/object_model.py`. Canonical Picori source:
+commit `72d19e038dfb55255522d9cfed26f7520546ded3`, blob
+`5c8b72b040a179ea9b35a506072a706f34c0e4af`. The vendor copy preserves the
+GPL-3.0-or-later license and attribution in `NOTICE.md` and `COPYING`;
+`test_mesh_provenance.py` locks the implementation body to that source.
+
+The schema-v1 API consists of:
+
+- `StableObjectIdentity(adapter, key)`: the Oracle adapter supplies a durable
+  instance key within its namespace. Do not use a room-local connected
+  component label, metatile enumeration index, renderer handle, or transient
+  viewer selection index.
+- `ObjectPresentation`: required unchanged `base_mesh_ref`, optional
+  `relief_mesh_ref`, per-object `relief_enabled=false`, and optional named
+  `relief_profile`.
+- `ScenePresentation(relief_enabled=false)`: the scene master toggle.
+- `resolve_mesh`: relief is selected only when the scene master and object
+  opt-in are both true and a derived relief asset exists. A missing relief
+  asset selects the base reference and reports `relief_available=false`.
+- `create_manifest` / `parse_manifest`: deterministic versioned JSON
+  serialization with unique object identities per scene.
+
+This is a presentation/asset-selection interface only. It does not infer
+Oracle object identities, create base meshes, generate relief geometry,
+provide a UI/renderer, or carry collision, traversal, room-state, or source
+measurement data. Those remain Oracle adapter responsibilities. The current
+room decoder's cell coordinates and metatile IDs are not yet accepted object
+identities; stable Oracle object instances must be derived only after the
+original GBC room image and source semantics have been validated.
+
+The mirrored conformance tests are
+`tools/twinrova/test_object_model.py` and
+Picori's `tools/tests/test_vox_object_model.py`. They verify default-off
+behavior, global/object toggle composition, deterministic manifests,
+identity uniqueness, and fail-closed handling of missing relief assets.
+They use synthetic mesh references and do not claim any Oracle relief output.
 
 ## Verification status
 
