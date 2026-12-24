@@ -56,8 +56,8 @@ collision records separately; it does not infer terrain heights.
    files and state dimensions that define a reproducible room.
 3. [Shared geometry base](03-shared-geometry-base.md) — the Picori/Twinrova
    mesh boundary and optional per-object relief contract.
-3. [Progress](PROGRESS.md) — verified work and open findings.
-4. [Handoff](HANDOFF.md) — branch, exact revision, tests, blockers, next steps.
+4. [Progress](PROGRESS.md) — verified work and open findings.
+5. [Handoff](HANDOFF.md) — branch, exact revision, tests, blockers, next steps.
 
 Run the ROM-free checks from the repository root:
 
