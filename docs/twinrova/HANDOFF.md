@@ -154,3 +154,23 @@ parity.
 - No standalone shared-core repository or runtime dependency was created.
   Extraction is deferred until both projects demonstrate a stable need for
   more than the current common primitive.
+
+## Shared mesh conformance handoff (2026-12-24)
+
+- Matching synthetic cases are present in Picori
+  `tools/tests/test_vox_mesh_contract.py` and Twinrova
+  `tools/twinrova/test_mesh_contract.py`: world/texture origins and UVs,
+  back/floor closure, and `open_` mask behavior.
+- The test modules intentionally differ only in how they import the local
+  canonical/vendored mesh implementation.
+- Picori's projection workflow now includes both `test_vox_projection.py`
+  and `test_vox_mesh_contract.py`; Twinrova's existing discovery includes
+  its new conformance test.
+- Verify branch-head CI before treating this stage as complete. The shared
+  mesh pin is still Picori commit
+  `c9427e0ac4266cf7944666989dd3587943e4fbe2` / blob
+  `f7c8aa9283a95f8bbe58dde815984d2d36584aec`.
+- Per-object relief remains a documented, default-off presentation contract,
+  not an implemented feature. Do not invent or adopt an object model for
+  Twinrova until the Oracle 2D reconstruction and first accepted geometry
+  exist.
