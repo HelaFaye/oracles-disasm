@@ -19,6 +19,12 @@ Twinrova must not import Picori's ROM parser, room model, tile classifiers,
 object grouping, collision tables, height solver, GBA projection, or output
 formats.
 
+The active source pin remains Picori commit
+`c9427e0ac4266cf7944666989dd3587943e4fbe2` and blob
+`f7c8aa9283a95f8bbe58dde815984d2d36584aec`. Do not update the pin because
+Picori documentation or tests changed; only a reviewed change to the canonical
+mesh implementation requires a new source pin and synchronized vendor update.
+
 ## Shared boundary
 
 The shared layer is deliberately small: deterministic conversion of a
@@ -103,6 +109,19 @@ exercise only the low-level surface builder; they do not prove Oracle image
 parity, collision classification, accepted room geometry, relief behavior,
 or renderer integration. The Twinrova workflow discovers the new test
 automatically through its existing `test_*.py` pattern.
+
+## Verification status
+
+The current conformance tests are
+`tools/twinrova/test_mesh_contract.py` and Picori's
+`tools/tests/test_vox_mesh_contract.py`. Their assertion bodies are
+byte-identical. Twinrova branch-head workflow run
+[#49](https://github.com/HelaFaye/oracles-disasm/actions/runs/51640901837)
+passed on commit `2a7e858f85974789d53381ae45cd6d24f997cfe4`, with the source
+audit and all 26 tests passing. The Picori six-test projection/mesh workflow
+[#11](https://github.com/HelaFaye/tmc/actions/runs/51640793127) passed on
+commit `65de42e898057d229c8f0ff134c0b13b0f413f40`; the subsequent Picori
+commit only added documentation of the already-fixed test import failure.
 
 ## Tests and limitations
 
