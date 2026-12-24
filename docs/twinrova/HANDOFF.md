@@ -180,3 +180,30 @@ parity.
   not an implemented feature. Do not invent or adopt an object model for
   Twinrova until the Oracle 2D reconstruction and first accepted geometry
   exist.
+
+## Documentation alignment handoff (2026-12-24)
+
+- The cross-project contract is defined by Picori
+  `docs/vr/15-shared-geometry-core.md` and Twinrova
+  `docs/twinrova/03-shared-geometry-base.md`.
+- Picori owns the canonical builder at
+  `tools/vox/mesh.py`, commit
+  `c9427e0ac4266cf7944666989dd3587943e4fbe2`, blob
+  `f7c8aa9283a95f8bbe58dde815984d2d36584aec`. Twinrova vendors the attributed
+  copy at `tools/twinrova/mesh.py`; the provenance test and NOTICE lock the pin.
+- The mirrored conformance assertions are byte-identical in
+  `tools/twinrova/test_mesh_contract.py` and
+  Picori's `tools/tests/test_vox_mesh_contract.py`.
+- Documentation now distinguishes the common surface mesher from all
+  Oracle-specific source/state, graphics, palette, collision, object, and
+  projection semantics. It also records relief as default-off future
+  presentation behavior, not current functionality.
+- Latest checked Twinrova docs/source-test head before this handoff update:
+  `37f574a148192b55601f49fcd702a25cb8a643a9`;
+  [run #55 passed](https://github.com/HelaFaye/oracles-disasm/actions/runs/51641849703),
+  source audit plus 26 tests. The handoff/progress documentation updates
+  trigger the same existing workflow; verify its final branch-head run.
+- Current blocker is unchanged: room 0x0067 has a structured source manifest,
+  but not original-image parity or accepted 3D geometry. Do not implement
+  relief or a shared object schema until those gates and stable Oracle object
+  identities exist.
