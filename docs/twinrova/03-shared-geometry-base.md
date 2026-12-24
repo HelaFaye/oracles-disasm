@@ -139,6 +139,27 @@ The schema-v1 API consists of:
 - `create_manifest` / `parse_manifest`: deterministic versioned JSON
   serialization with unique object identities per scene.
 
+Example schema-v1 record (asset references are illustrative only):
+
+```json
+{
+  "schema_version": 1,
+  "scene": { "relief_enabled": false },
+  "objects": [
+    {
+      "identity": {
+        "adapter": "twinrova.oracle-seasons-us",
+        "key": "room:0067:object:west-tree"
+      },
+      "base_mesh_ref": "base/room-0067/west-tree.obj",
+      "relief_mesh_ref": null,
+      "relief_enabled": false,
+      "relief_profile": null
+    }
+  ]
+}
+```
+
 This is a presentation/asset-selection interface only. It does not infer
 Oracle object identities, create base meshes, generate relief geometry,
 provide a UI/renderer, or carry collision, traversal, room-state, or source
