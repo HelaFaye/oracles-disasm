@@ -71,6 +71,20 @@ This is a documented disassembly of The Legend of Zelda: Oracle of Ages and Orac
 - For assembly changes, build both affected targets and compare generated output against the expected ROM/hash when a verified local ROM is available. Never commit ROM images or claim JP/EU support without a separate version audit.
 - Keep address, bank, symbol, and compression claims tied to reproducible disassembly or source evidence. Treat names inferred from behavior as hypotheses until validated.
 
+### Project Twinrova — Oracle of Seasons voxel workstream
+
+- The initial Project Twinrova target is Oracle of Seasons on the repository-supported US revision, on branch `voxel`. Keep Ages as a separate future adapter; do not merge game-specific room, tileset, collision, or state semantics.
+- Read `docs/twinrova/README.md`, `01-blueprint.md`, and `02-source-data-contract.md` before changing the voxel tools. Update `PROGRESS.md` and `HANDOFF.md` after substantial work.
+- Treat the room layouts under `rooms/seasons/`, the paired per-tileset mapping/collision records under `tileset_layouts/seasons/`, the `data/seasons/` room/tileset tables, and the loader/state code under `code/seasons/` as distinct inputs. Keep small-room 0x50-byte layouts and large-room 0xB0-byte layouts separate; large rooms use a 16-byte row stride with the final byte padded, not a 16-column logical room.
+- Preserve the four seasonal states and all room/tileset/GFX/palette/flag overrides in normalized room identity. In particular inspect `code/seasons/loadTilesetData.s`, `roomGfxChanges.s`, `roomSpecificTileChanges.s`, `data/seasons/singleTileChanges.s`, and `roomPackSeasonTable.s`; never assume room ID alone identifies the room art.
+- Terrain collision comes from `tileset_layouts/seasons/tilesetCollisions*.bin` interpreted through tile-type/special-collision constants, tile-property data, and relevant engine code. `notes/seasonsCollisions.txt` is an enemy/part collision-mode inventory, not a terrain map.
+- Use Picori's generic mesh builder in `tools/twinrova/mesh.py` as the initial geometry primitive. Preserve its GPL-3.0-or-later terms and attribution in `tools/twinrova/NOTICE.md` and `COPYING`. Do not import Picori's TMC-specific parser, collision tables, ROM state assumptions, or camera calibration without a separate proof.
+- Use Four Swords From the Past only as a comparative reference for collision-aware surfaces, capture/render separation, camera-dependent visibility, sprite fallbacks, and multi-view testing. Preserve its license notices if code is ever adapted; no Four Swords code/assets are part of the initial implementation.
+- Measure Oracle's GBC projection independently. Canonical-view image matching and turned-view geometry validity are separate gates. A canonical image match never proves a correct 3D reconstruction.
+- Keep original room/game data read-only during extraction. Do not change assembly/runtime behavior as part of the voxel tools, and do not put ROMs, new ROM-derived captures, images, meshes, atlases, or caches in commits.
+- Run `python3 tools/twinrova/source_audit.py`, install `tools/twinrova/requirements.txt`, then run `python3 -m unittest discover -s tools/twinrova -p 'test_*.py' -v`. CI is `.github/workflows/twinrova-source-audit.yml`.
+
+
 ## Upstream/dependency scope
 Verified GitHub fork metadata: parent/source repository is `Stewmath/oracles-disasm`.
 
