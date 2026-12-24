@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Install voxel mesh dependency
+        run: python3 -m pip install --disable-pip-version-check --no-cache-dir -r tools/twinrova/requirements.txt
       - name: Validate committed Seasons inputs
         run: python3 tools/twinrova/source_audit.py
       - name: Run structural regression tests
