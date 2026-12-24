@@ -26,11 +26,14 @@ erase the games' different tile, room, era, or state semantics.
 Reviewed source: `HelaFaye/tmc:vr` at
 `c9427e0ac4266cf7944666989dd3587943e4fbe2`.
 
-The initial reusable primitive is Picori's
-`tools/vox/mesh.py`: it converts solved per-pixel base heights and rises
-into textured quads, with explicit world and picture origins and closure
-faces where adjacent surfaces differ. It is vendored as
+The initial reusable primitive is Picori's low-level
+`tools/vox/mesh.py` surface builder. It converts game-adapter-produced base
+height/rise fields into textured quads, with explicit world and picture
+origins and optional closure faces. It is vendored as
 `tools/twinrova/mesh.py`; see `tools/twinrova/NOTICE.md` and `COPYING`.
+The shared boundary is defined in `03-shared-geometry-base.md`. It does not
+include Picori's current TMC-specific tile/object/level reconstruction
+pipeline, and it does not impose Picori's GBA projection on Oracle.
 That source is GPL-3.0-or-later, and the notice/license must travel with it.
 
 Picori's TMC-specific room dump parser, tile classifier, height solver,
@@ -77,10 +80,14 @@ Keep each stage independently inspectable:
    tile-type definitions, tile property tables, active collision set, and
    relevant engine code. Separate walkable floors, holes, water/lava, bridges,
    stairs, raised floors, solid walls, and purely visual overlays.
-5. **Height and surface solve.** Adapt Picori's per-pixel height/rise model to
-   Oracle's reconstructed image and world grid. Keep inferred height,
-   collision-derived facts, and visual hypotheses distinguishable.
-6. **Mesh and review.** Feed solved arrays to the shared Picori mesh core.
+5. **Semantic and geometric solve.** Classify Oracle tiles, collision
+   surfaces, reusable objects, and multi-tile structures from Oracle data.
+   Solve their geometry with stable identities and keep measured, source-backed,
+   inferred, and unverified properties distinct. Picori's tile/object/template
+   architecture is a reference, not a source of Minish Cap-specific rules.
+6. **Mesh and review.** Convert accepted Oracle surface fields through the
+   game-neutral shared mesh primitive, then review the original GBC view and
+   fixed turned views separately.
    Review the original game camera and fixed turned views side by side.
 7. **Runtime, later.** Only after static room geometry is reliable should a
    runtime renderer, dynamic actors, camera controls, or VR integration be

@@ -21,8 +21,8 @@ model will be considered only after the Seasons adapter is established.
       tileset, subtile indices, subtile attributes, and collision bytes.
 - [ ] Reconstruct the original room as an indexed-color, palette-correct image.
 - [ ] Derive collision-aware floor/height/solid classifications.
-- [ ] Fit the Picori height/surface model to Oracle room pixels and validate
-      it from multiple turned views.
+- [ ] Classify Oracle tiles/objects and derive Oracle-specific height and
+      surface fields; validate them from multiple turned views.
 - [ ] Establish named room captures and a local review workflow.
 - [ ] Choose a runtime renderer only after the geometry/data model is stable.
 
@@ -54,6 +54,8 @@ collision records separately; it does not infer terrain heights.
 1. [Blueprint](01-blueprint.md) — project boundaries, pipeline, and references.
 2. [Source-data contract](02-source-data-contract.md) — the Oracle-specific
    files and state dimensions that define a reproducible room.
+3. [Shared geometry base](03-shared-geometry-base.md) — the Picori/Twinrova
+   mesh boundary and optional per-object relief contract.
 3. [Progress](PROGRESS.md) — verified work and open findings.
 4. [Handoff](HANDOFF.md) — branch, exact revision, tests, blockers, next steps.
 
@@ -72,9 +74,11 @@ ROM-derived output.
 
 ## Engineering references
 
-- [Project Picori](https://github.com/HelaFaye/tmc/tree/vr) — generic
-  pixel-height-to-surface geometry, with the vendored core pinned in
-  [NOTICE.md](../../tools/twinrova/NOTICE.md).
+- [Project Picori](https://github.com/HelaFaye/tmc/tree/vr) — canonical
+  low-level surface mesh primitive and tile/object/template methodology;
+  the shared boundary and per-object relief contract are in
+  [03-shared-geometry-base.md](03-shared-geometry-base.md), with the exact
+  vendored source pin in [NOTICE.md](../../tools/twinrova/NOTICE.md).
 - [Four Swords From the Past](https://github.com/inputloop/fourSwordsFromThePast)
   — comparative collision-aware world reconstruction, camera-dependent wall
   presentation, sprite cards, and capture/render separation. Its source

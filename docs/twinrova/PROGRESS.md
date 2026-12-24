@@ -79,3 +79,24 @@
    Game Boy Color emulator. Keep ROMs and captures out of Git.
 6. Only after image parity, classify collision semantics and begin height
    fitting with Picori's geometry core.
+
+
+## Shared-base alignment (2026-12-24)
+
+- Compared the vendored `tools/twinrova/mesh.py` implementation body with
+  Picori `tools/vox/mesh.py` at commit
+  `c9427e0ac4266cf7944666989dd3587943e4fbe2`; the 3,623-character body is
+  identical after removing Twinrova's attribution header.
+- Added `docs/twinrova/03-shared-geometry-base.md` to define the common
+  game-neutral mesh boundary and the future per-object relief behavior.
+- Added `test_mesh_provenance.py` to lock the currently reviewed copy to its
+  source body and NOTICE pin. The existing workflow already discovers this
+  test through its `test_*.py` pattern.
+- Updated the blueprint to stop describing Picori's superseded
+  pixel-column-first solver as the shared model. Picori's current
+  tile/object/template architecture is the methodological reference; Oracle
+  data and semantics remain Twinrova-owned.
+- This is the architecture/bootstrap stage only: the room decoder still does
+  not emit a GBC image or geometry field; no per-object relief code/UI exists.
+- CI for the alignment commit is pending and must be recorded in the handoff
+  after the branch-head run completes.
