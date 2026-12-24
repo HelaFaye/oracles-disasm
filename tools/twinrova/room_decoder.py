@@ -47,12 +47,18 @@ def _label_db_values(source: str, label: str) -> list[str]:
         raise DecodeError(f"assembly label not found: {label}")
 
     values: list[str] = []
+    found_data = False
     for line in lines[start + 1 :]:
         stripped = _strip_comment(line)
         if re.match(r"^[A-Za-z_@][A-Za-z0-9_@]*\s*:", stripped):
-            break
+            # Several assembly tables intentionally alias the same data block
+            # by placing consecutive labels before its first .db directive.
+            if found_data:
+                break
+            continue
         if not stripped.startswith(".db"):
             continue
+        found_data = True
         body = stripped[3:].strip()
         values.extend(token for token in re.split(r"[\s,]+", body) if token)
     return values
