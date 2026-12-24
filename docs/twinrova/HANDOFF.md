@@ -236,3 +236,10 @@ parity.
 - The room 0x0067 source manifest remains pre-render. Continue with GFX header
   parsing/decompression, VRAM tile placement, palette reconstruction, and
   local GBC image comparison before Oracle geometry or relief work.
+- Last verified code/documentation heads before this handoff update:
+  - Picori `80162c17a304b4c4ff6349fd216519468dc6310f`:
+    [run #38 passed](https://github.com/HelaFaye/tmc/actions/runs/51644685120),
+    15 ROM-free tests.
+  - Twinrova `d1012f3c5dbf55392f03f3d01bb1d28bc549b8f2`:
+    [run #80 passed](https://github.com/HelaFaye/oracles-disasm/actions/runs/51644897341),
+    source audit plus 37 tests.
