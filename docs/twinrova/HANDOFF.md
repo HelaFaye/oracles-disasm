@@ -206,8 +206,9 @@ parity.
   [run #27](https://github.com/HelaFaye/tmc/actions/runs/51642203653),
   all 6 projection/mesh tests.
 - Current blocker is unchanged: room 0x0067 has a structured source manifest,
-  but not original-image parity or accepted 3D geometry. Do not implement
-  relief or a shared object schema until those gates and stable Oracle object
+  but not original-image parity or accepted 3D geometry. The shared object
+  presentation schema/selector is implemented; do not publish Oracle object
+  records or generate relief assets until those gates and stable Oracle object
   identities exist.
 
 ## Shared object presentation API handoff (2026-12-24)
