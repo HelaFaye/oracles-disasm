@@ -1,0 +1,2 @@
+# Project Twinrova's vendored Picori mesh core
+numpy==2.5.3
