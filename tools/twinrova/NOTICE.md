@@ -36,7 +36,11 @@ a versioned JSON manifest, and default-off relief asset selection. It does not
 identify game objects, generate meshes, or interpret collision. Keep the
 implementation aligned with the pinned source and its mirrored tests.
 
-The ROM-free shared-contract assertions are mirrored by Picori in
+The ROM-free shared-mesh assertions are mirrored by Picori in
 `tools/tests/test_vox_mesh_contract.py`; Twinrova's copy is
-`tools/twinrova/test_mesh_contract.py`. These tests do not alter the source
-pin or imply a runtime dependency. Keep the assertion bodies synchronized.
+`tools/twinrova/test_mesh_contract.py`. The schema-v1 object-presentation
+assertions are mirrored in Picori's
+`tools/tests/test_vox_object_model.py` and Twinrova's
+`tools/twinrova/test_object_model.py`. Keep both assertion bodies and both
+canonical/vendor implementation pairs synchronized. These tests do not alter
+the source pins or imply a runtime dependency.
