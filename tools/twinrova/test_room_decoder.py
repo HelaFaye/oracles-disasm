@@ -127,7 +127,7 @@ class RoomLayoutDecoderTests(unittest.TestCase):
 
     def test_real_committed_room_067_resolves_season_and_metatiles(self):
         manifest = decode_room(ROOT, 0, 0x67)
-        self.assertEqual(manifest["room"]["id"], "067")
+        self.assertEqual(manifest["room"]["id"], "0067")
         self.assertEqual(
             (
                 manifest["room"]["width_metatiles"],
