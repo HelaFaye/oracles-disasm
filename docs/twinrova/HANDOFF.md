@@ -198,11 +198,13 @@ parity.
   Oracle-specific source/state, graphics, palette, collision, object, and
   projection semantics. It also records relief as default-off future
   presentation behavior, not current functionality.
-- Latest checked Twinrova docs/source-test head before this handoff update:
-  `37f574a148192b55601f49fcd702a25cb8a643a9`;
-  [run #55 passed](https://github.com/HelaFaye/oracles-disasm/actions/runs/51641849703),
-  source audit plus 26 tests. The handoff/progress documentation updates
-  trigger the same existing workflow; verify its final branch-head run.
+- The completed documentation-sweep head
+  `ef3be33864e758332f7741055ed2def97eebb386` passed
+  [Twinrova run #58](https://github.com/HelaFaye/oracles-disasm/actions/runs/51642127554),
+  including the Seasons source audit and all 26 tests. Picori's refreshed
+  documentation head `7341d933f0ad2ebb4d4a0004f9ab27d1ab8503e9` passed
+  [run #27](https://github.com/HelaFaye/tmc/actions/runs/51642203653),
+  all 6 projection/mesh tests.
 - Current blocker is unchanged: room 0x0067 has a structured source manifest,
   but not original-image parity or accepted 3D geometry. Do not implement
   relief or a shared object schema until those gates and stable Oracle object
