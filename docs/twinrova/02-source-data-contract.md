@@ -161,10 +161,13 @@ classify collision and visual surfaces from Oracle data, establish stable
 Oracle object/template identities, and solve Oracle-specific heights and
 rises. Preserve all room-state dimensions in those identities.
 
-Any future relief flag/profile is presentation metadata keyed by a stable
-Oracle object identity. It must be separate from the source-state key and
-collision model; disabled relief must select the exact accepted base mesh.
-There is no relief schema or implementation yet.
+Relief metadata is represented by the shared schema-v1 API in
+`tools/twinrova/object_model.py`: an adapter-namespaced stable object identity,
+base and optional relief mesh references, an object opt-in, and a scene master
+toggle. It is separate from the source-state key and collision model; disabled
+relief selects the exact accepted base mesh. The selector and manifest schema
+exist, but no Oracle object identity mapping, relief geometry generator, or
+relief UI has been implemented.
 
 ## First source-audit command
 
