@@ -26,7 +26,8 @@
 - Added decoder tests for small/large layout shapes, large-room padding,
   seasonal records, season table validity, mapping/attribute/collision
   expansion, flag-gated substitutions, fail-closed room-specific handlers,
-  aliased assembly labels, and the committed room 0x0067.
+  aliased assembly labels, rejection of nonexistent group 7, and the committed
+  room 0x0067.
 - Corrected room filenames to use the two-digit group prefix used by the
   repository (for example `room0067.bin`), and taught the parser to handle
   consecutive assembly labels which alias the following data block.
@@ -36,8 +37,8 @@
 - The initial decoder CI run exposed the room filename prefix bug. That was
   corrected; the subsequent run passed all 18 tests.
 - The subsequent alias-table parsing change has its own regression test.
-  [Latest branch-head CI run 51633895360](https://github.com/HelaFaye/oracles-disasm/actions/runs/51633895360)
-  passed on head `3815edd5d639b2076ae25598ef4dbe8472083003`; all 19 tests passed.
+  [Latest branch-head CI run 51634153631](https://github.com/HelaFaye/oracles-disasm/actions/runs/51634153631)
+  passed on head `9bf228381dd6c3e38dc357b60f38a5ccd7688a30`; all 20 tests passed.
 - The real committed room integration test resolves group 0 / room 0x0067 as
   a 10×8 room; room pack 0x14 (decimal 20); default season Spring (0); seasonal
   tileset definition 0; mapping set 0; and room GFX handler 0x09.
