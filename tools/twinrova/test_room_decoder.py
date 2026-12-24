@@ -12,6 +12,7 @@ from room_decoder import (
     decode_room_layout,
     parse_season_table,
     parse_seasonal_tileset,
+    _group_room_pairs,
 )
 from source_audit import ROOT
 
@@ -124,6 +125,30 @@ class RoomLayoutDecoderTests(unittest.TestCase):
             "@group1:\n    .db $00\n"
         )
         return root
+
+    def test_aliased_assembly_labels_share_the_following_data_block(self):
+        source = (
+            "singleTileChangeGroup2Data:\n"
+            "singleTileChangeGroup3Data:\n"
+            "singleTileChangeGroup4Data:\n"
+            "    .db $39, $80, $07, $a0\n"
+            "    .db $00, $00\n"
+            "singleTileChangeGroup5Data:\n"
+            "    .db $00, $00\n"
+        )
+        expected = [(0x39, 0x80, 0x07, 0xA0)]
+        self.assertEqual(
+            _group_room_pairs(source, "singleTileChangeGroup2Data", 4),
+            expected,
+        )
+        self.assertEqual(
+            _group_room_pairs(source, "singleTileChangeGroup3Data", 4),
+            expected,
+        )
+        self.assertEqual(
+            _group_room_pairs(source, "singleTileChangeGroup4Data", 4),
+            expected,
+        )
 
     def test_real_committed_room_067_resolves_season_and_metatiles(self):
         manifest = decode_room(ROOT, 0, 0x67)
