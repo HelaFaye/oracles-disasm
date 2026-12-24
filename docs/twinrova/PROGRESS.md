@@ -118,5 +118,10 @@
 - Picori's existing projection workflow was widened to discover
   `test_vox_*.py` and to trigger when the new test changes. Twinrova's
   existing discovery pattern already includes the new file.
-- Branch-head CI results are pending; record both exact runs after they
-  complete. No game-specific semantics or relief implementation was added.
+- Picori branch-head commit `41490f5c16c3e3ecbb4510ebdf89757b414ce5d1`
+  passed [workflow run #10](https://github.com/HelaFaye/tmc/actions/runs/51640683722);
+  all 6 projection and shared-mesh tests passed.
+- Twinrova branch-head commit `833f010c01c794afeaa67c1473254caf11022f87`
+  passed [workflow run #46](https://github.com/HelaFaye/oracles-disasm/actions/runs/51640657980);
+  the Seasons source audit passed and all 26 tests passed.
+- No game-specific semantics or relief implementation was added.
