@@ -90,12 +90,13 @@ python3 tools/twinrova/room_decoder.py --group 0 --room 0x67 --season default \
   --output tools/twinrova/out/room-0067.json
 ```
 
-[Latest full branch-head CI run 51633895360](https://github.com/HelaFaye/oracles-disasm/actions/runs/51633895360)
-passed on head `3815edd5d639b2076ae25598ef4dbe8472083003`. The source audit
-passed and all 19 tests passed, including the aliased-table parser regression
-and the real committed room 0x0067 decode. The subsequent change to
-`docs/twinrova/PROGRESS.md` only records that successful run; no decoder code
-or test fixture changed after the validated head.
+[Latest full branch-head CI run 51634153631](https://github.com/HelaFaye/oracles-disasm/actions/runs/51634153631)
+passed on head `9bf228381dd6c3e38dc357b60f38a5ccd7688a30`. The source audit
+passed and all 20 tests passed, including the aliased-table parser regression,
+the rejection of nonexistent room group 7, and the real committed room 0x0067
+decode. The subsequent change to `docs/twinrova/PROGRESS.md` only records that
+successful run; no decoder code or test fixture changed after the validated
+head.
 
 The source audit is ROM-free. The mesh tests validate the generic surface
 builder on synthetic arrays. The decoder test verifies a real checked-in room
