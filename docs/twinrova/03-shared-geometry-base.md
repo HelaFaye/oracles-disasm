@@ -79,9 +79,10 @@ derived relief presentation. The base mesh must remain addressable for
 comparison and exact restoration. Relief is not a substitute for solving
 the object's actual volume and must not hide invalid geometry.
 
-This is a contract only. Twinrova has no object-level relief implementation
-or relief UI yet. It belongs after 2D parity, Oracle object classification,
-and a first accepted room geometry.
+The schema-v1 identity/manifest/selection API now exists, but it is not
+a relief geometry generator or relief UI. Twinrova must wait for original
+2D image parity, verified Oracle object identities, and accepted base geometry
+before publishing real object records or generating relief assets.
 
 ## Distribution and extraction decision
 
