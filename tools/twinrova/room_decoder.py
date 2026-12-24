@@ -26,7 +26,6 @@ TILESET_ASSIGNMENT_FILES = {
     4: "group4Tilesets.bin",
     5: "group5Tilesets.bin",
     6: "group4Tilesets.bin",
-    7: "group5Tilesets.bin",
 }
 
 
