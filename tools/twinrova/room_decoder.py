@@ -244,7 +244,7 @@ def decode_room(
     room_flags: int = 0,
 ) -> dict[str, Any]:
     if group not in TILESET_ASSIGNMENT_FILES:
-        raise DecodeError(f"room group must be in 0..7, got {group}")
+        raise DecodeError(f"room group must be in 0..6, got {group}")
     if room not in range(0x100):
         raise DecodeError(f"room index must be in 0..255, got {room}")
     if room_flags not in range(0x100):
