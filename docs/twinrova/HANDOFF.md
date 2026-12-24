@@ -166,8 +166,14 @@ parity.
 - Picori's projection workflow now includes both `test_vox_projection.py`
   and `test_vox_mesh_contract.py`; Twinrova's existing discovery includes
   its new conformance test.
-- Verify branch-head CI before treating this stage as complete. The shared
-  mesh pin is still Picori commit
+- Verified branch-head CI:
+  - Picori `41490f5c16c3e3ecbb4510ebdf89757b414ce5d1`:
+    [run #10 passed](https://github.com/HelaFaye/tmc/actions/runs/51640683722),
+    6 projection/mesh tests.
+  - Twinrova `833f010c01c794afeaa67c1473254caf11022f87`:
+    [run #46 passed](https://github.com/HelaFaye/oracles-disasm/actions/runs/51640657980),
+    source audit plus 26 tests.
+- The shared mesh pin remains Picori commit
   `c9427e0ac4266cf7944666989dd3587943e4fbe2` / blob
   `f7c8aa9283a95f8bbe58dde815984d2d36584aec`.
 - Per-object relief remains a documented, default-off presentation contract,
