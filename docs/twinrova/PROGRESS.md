@@ -96,8 +96,9 @@
   pixel-column-first solver as the shared model. Picori's current
   tile/object/template architecture is the methodological reference; Oracle
   data and semantics remain Twinrova-owned.
-- This is the architecture/bootstrap stage only: the room decoder still does
-  not emit a GBC image or geometry field; no per-object relief code/UI exists.
+- This remains an architecture/API stage: the room decoder still does not
+  emit a GBC image or geometry field. The schema-v1 relief selector exists,
+  but no Oracle object records, relief meshes, geometry generator, or UI exist.
 - Alignment commit `ca1d3d1ce7db2b8c8c98f26879849e4664d095a6` passed
   [Twinrova CI run #41](https://github.com/HelaFaye/oracles-disasm/actions/runs/51639286730):
   the source audit passed and all 23 tests passed, including the three new
