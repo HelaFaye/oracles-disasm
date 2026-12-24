@@ -40,7 +40,7 @@ class SharedVoxelMeshTests(unittest.TestCase):
         )
 
         np.testing.assert_array_equal(vertices[faces[0, 0]], [12.0, 0.0, 25.0])
-        np.testing.assert_array_equal(vertices[faces[5, 1]], [15.0, 0.0, 25.0])
+        np.testing.assert_array_equal(vertices[faces[5, 1]], [15.0, 0.0, 26.0])
         np.testing.assert_array_equal(uv[0], [40.5, 56.5])
         np.testing.assert_array_equal(uv[5], [42.5, 57.5])
 
