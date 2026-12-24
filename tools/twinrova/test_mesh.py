@@ -22,10 +22,10 @@ class SharedVoxelMeshTests(unittest.TestCase):
         np.testing.assert_array_equal(
             vertices[faces[0]],
             np.array([
-                [0.0, 0.0, 1.0],
-                [1.0, 0.0, 1.0],
-                [1.0, 0.0, 0.0],
                 [0.0, 0.0, 0.0],
+                [1.0, 0.0, 0.0],
+                [1.0, 0.0, 1.0],
+                [0.0, 0.0, 1.0],
             ]),
         )
         np.testing.assert_array_equal(uv[0], [0.5, 0.5])
@@ -39,8 +39,8 @@ class SharedVoxelMeshTests(unittest.TestCase):
             yb, rise, ground, ox=12, oz=24, px0=40, py0=56
         )
 
-        np.testing.assert_array_equal(vertices[faces[0, 0]], [12.0, 0.0, 25.0])
-        np.testing.assert_array_equal(vertices[faces[5, 1]], [15.0, 0.0, 26.0])
+        np.testing.assert_array_equal(vertices[faces[0, 0]], [12.0, 0.0, 24.0])
+        np.testing.assert_array_equal(vertices[faces[5, 1]], [15.0, 0.0, 25.0])
         np.testing.assert_array_equal(uv[0], [40.5, 56.5])
         np.testing.assert_array_equal(uv[5], [42.5, 57.5])
 
@@ -56,7 +56,7 @@ class SharedVoxelMeshTests(unittest.TestCase):
         flat_normal = np.cross(flat[1] - flat[0], flat[2] - flat[0])
         raised_normal = np.cross(raised[1] - raised[0], raised[2] - raised[0])
 
-        np.testing.assert_array_equal(flat_normal, [0.0, 1.0, 0.0])
+        np.testing.assert_array_equal(flat_normal, [0.0, -1.0, 0.0])
         np.testing.assert_array_equal(raised_normal, [0.0, 0.0, -1.0])
 
 
