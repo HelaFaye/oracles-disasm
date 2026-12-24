@@ -1,5 +1,7 @@
 # Project Twinrova third-party source notice
 
+SPDX-License-Identifier: GPL-3.0-or-later
+
 `mesh.py` is vendored from Project Picori:
 
 - Repository: https://github.com/HelaFaye/tmc
