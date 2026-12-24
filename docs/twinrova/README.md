@@ -16,8 +16,10 @@ model will be considered only after the Seasons adapter is established.
 - [x] Add a ROM-free source-corpus audit and CI workflow.
 - [x] Vendor Picori's generic surface mesh builder with GPL-3.0-or-later
       attribution and license text.
-- [ ] Decode a complete static Seasons room state into a deterministic
-      indexed-color/palette-correct image.
+- [x] Decode a deterministic room/metatile manifest for Seasons room
+      group 0, room 0x0067, including its room-pack season, selected seasonal
+      tileset, subtile indices, subtile attributes, and collision bytes.
+- [ ] Reconstruct the original room as an indexed-color, palette-correct image.
 - [ ] Derive collision-aware floor/height/solid classifications.
 - [ ] Fit the Picori height/surface model to Oracle room pixels and validate
       it from multiple turned views.
@@ -26,6 +28,26 @@ model will be considered only after the Seasons adapter is established.
 
 **No Oracle room has been claimed as voxelized yet.** The current checks
 validate source inputs and the generic mesh primitive, not geometry quality.
+
+The current decoder is a data/state decoder, not yet a graphics renderer.
+It resolves the first real-room slice (group 0, room 0x0067) and writes a
+machine-readable JSON manifest. It reports the room's graphics handler but
+does not execute room-specific assembly graphics routines, load graphics into
+simulated VRAM, convert GBC palettes, or render animated tiles. Unsupported
+assembly-only tile replacement handlers fail closed. No room has been claimed
+as voxelized.
+
+Decode the checked-in room and save its manifest under the ignored output
+directory:
+
+```sh
+python3 tools/twinrova/room_decoder.py --group 0 --room 0x67 --season default \
+  --output tools/twinrova/out/room-0067.json
+```
+
+The default season comes from `rooms/seasons/roomPacks.bin` and
+`data/seasons/roomPackSeasonTable.s`. The output preserves mapping and
+collision records separately; it does not infer terrain heights.
 
 ## Start here
 
