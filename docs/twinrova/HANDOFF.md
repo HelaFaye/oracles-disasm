@@ -3,8 +3,9 @@
 **Repository:** `HelaFaye/oracles-disasm`  
 **Branch:** `voxel`  
 **Project:** Oracle of Seasons voxel reconstruction  
-**Last updated:** 2026-12-24
-**Last CI-validated implementation head:** `b7285e9753174ac00c8a75737244b0f8dd93739d`
+**Last updated:** 2026-12-24  
+**Current decoder implementation:** `tools/twinrova/room_decoder.py`  
+**Current decoder test suite:** `tools/twinrova/test_room_decoder.py`
 
 ## Authority and scope
 
@@ -22,7 +23,7 @@
   `c9427e0ac4266cf7944666989dd3587943e4fbe2`; original blob
   `f7c8aa9283a95f8bbe58dde815984d2d36584aec`. Vendored under
   `tools/twinrova/mesh.py`, GPL-3.0-or-later; see
-  `tools/twinrova/NOTICE.md` and `tools/twinrova/COPYING`.
+  `tools/twinrova/NOTICE.md` and `COPYING`.
 - Four Swords reference pin:
   `inputloop/fourSwordsFromThePast:main`,
   `e5849ce4ea27d145b512ab373a23b7a675b95b73`. Comparative reference only;
@@ -32,12 +33,50 @@
 
 - `tools/twinrova/source_audit.py`: ROM-free check of layout, mapping,
   collision, and season source data.
+- `tools/twinrova/room_decoder.py`: deterministic room/metatile JSON decoder.
+  The committed real-room integration case is group 0 / room 0x0067.
 - `tools/twinrova/mesh.py`: Picori-derived generic pixel-surface mesh core.
-- `tools/twinrova/test_source_audit.py` and `test_mesh.py`: synthetic /
-  structural tests.
+- `tools/twinrova/test_source_audit.py`,
+  `test_room_decoder.py`, and `test_mesh.py`: source, decoder, and mesh
+  regression coverage.
 - `.github/workflows/twinrova-source-audit.yml`: push validation for branch
   `voxel`, pull-request path validation, and manual dispatch.
-- `docs/twinrova/PROGRESS.md`: progress and remaining work.
+- `docs/twinrova/PROGRESS.md`: verified work and remaining gates.
+
+## Verified room 0x0067
+
+The current real-room fixture resolves as follows:
+
+- Layout: group 0, room 0x0067, small-room 10×8 metatiles, 10-byte row stride.
+- Room pack: index 0x14 (20).
+- Default season: Spring (encoded value 0).
+- Assigned tileset: seasonal tileset definition 0, Spring record.
+- Mapping/collision: tileset mapping set 0; each room metatile expands to four
+  8×8 tile indices, four attribute bytes, and one collision byte.
+- Room GFX handler: 0x09, the scent-tree graphics handler; its graphics overlay
+  is identified but not executed or rendered by the decoder.
+
+The decoder applies simple table-driven single-tile changes when the caller
+supplies the relevant room flags. It detects room-specific assembly tile
+handlers and fails closed when one is present but not interpreted. Assembly
+label aliases are handled explicitly so consecutive labels share their
+following data block.
+
+## Decoder boundaries
+
+The JSON output is not a GBC image and is not a full runtime-state emulator.
+The current implementation does not yet:
+- parse GFX-header loading/decompression into runtime VRAM slots;
+- load unique graphics or execute room-specific GFX overlays;
+- parse palette data into GBC hardware colors;
+- render animation frames;
+- simulate global event flags, companion variants, or every room-specific
+  assembly routine;
+- classify collision bytes into height/floor geometry.
+
+Non-seasonal tileset definitions fail closed. Collision data is preserved as
+raw source bytes; the decoder does not turn every nonzero byte into a wall.
+No room has been claimed as voxelized.
 
 ## Verification commands
 
@@ -47,25 +86,34 @@ From the repository root:
 python3 tools/twinrova/source_audit.py
 python3 -m pip install -r tools/twinrova/requirements.txt
 python3 -m unittest discover -s tools/twinrova -p 'test_*.py' -v
+python3 tools/twinrova/room_decoder.py --group 0 --room 0x67 --season default \
+  --output tools/twinrova/out/room-0067.json
 ```
 
-Latest CI: [run 51631746415](https://github.com/HelaFaye/oracles-disasm/actions/runs/51631746415) — success, nine tests passed.
+The successful CI run before the alias-table regression addition was
+[run 51633507109](https://github.com/HelaFaye/oracles-disasm/actions/runs/51633507109)
+on head `6fdeac822cc9bbf4efe594ea254670e2e4af824d`, with 18 tests passing.
+The alias-table change adds one test; check the current branch-head workflow
+before using this handoff as a new validation point.
 
 The source audit is ROM-free. The mesh tests validate the generic surface
-builder on synthetic arrays. Neither establishes room image correctness,
-Oracle collision semantics, real-room geometry validity, or projection parity.
+builder on synthetic arrays. The decoder test verifies a real checked-in room
+layout/assignment/season/mapping/collision path, but does not establish image
+parity, Oracle collision semantics, real-room geometry validity, or projection
+parity.
 
 ## Next steps
 
-1. Build a deterministic decoder for one representative Seasons small room.
-2. Resolve room group, room ID, layout type, assigned tileset, room pack,
-   current season, and any active room/global state before rendering.
-3. Decode its 2×2 subtile indices and attributes, then resolve loaded graphics
-   and palette headers to reconstruct the original 2D image.
-4. Compare the output with an original-game capture from a verified US ROM
-   and emulator. Keep the capture local.
-5. Only after 2D reconstruction is correct, add collision-aware heights and
-   run canonical plus turned-view geometry review.
+1. Trace the graphics-header and graphics-decompression paths that determine
+   runtime VRAM tile slots for room 0x0067.
+2. Resolve and load the unique-GFX and scent-tree graphics payloads associated
+   with that room's GFX handler 0x09.
+3. Trace palette-header/data loading and the GBC palette attribute/color path.
+4. Produce a deterministic room image locally; do not commit ROM-derived art
+   or new captures.
+5. Compare against a verified US ROM capture in an appropriate GBC emulator.
+6. Only after 2D parity, classify collision semantics, fit the height/surface
+   model, and review canonical plus turned views.
 
 ## Constraints
 
