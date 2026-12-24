@@ -175,3 +175,9 @@
 - The selector never modifies collision, traversal, room state, or source
   measurements. The next Twinrova gate remains original-image reconstruction
   for Seasons group 0 / room 0x0067, then Oracle-specific object semantics.
+- Verified Picori head `80162c17a304b4c4ff6349fd216519468dc6310f`
+  with [run #38](https://github.com/HelaFaye/tmc/actions/runs/51644685120):
+  15 projection, mesh, and object-presentation tests passed.
+- Verified Twinrova head `d1012f3c5dbf55392f03f3d01bb1d28bc549b8f2`
+  with [run #80](https://github.com/HelaFaye/oracles-disasm/actions/runs/51644897341):
+  source audit and 37 tests passed.
