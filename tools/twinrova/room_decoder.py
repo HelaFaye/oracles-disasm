@@ -246,7 +246,7 @@ def decode_room(
         raise DecodeError(f"room flags must be in 0..255, got {room_flags}")
 
     layout_type = "small" if group in SMALL_GROUPS else "large"
-    layout_path = root / f"rooms/seasons/{layout_type}/room{group:x}{room:02x}.bin"
+    layout_path = root / f"rooms/seasons/{layout_type}/room{group:02x}{room:02x}.bin"
     assignment_path = root / (
         "rooms/seasons/" + TILESET_ASSIGNMENT_FILES[group]
     )
@@ -368,7 +368,7 @@ def decode_room(
         "room": {
             "group": group,
             "index": room,
-            "id": f"{group:x}{room:02x}",
+            "id": f"{group:02x}{room:02x}",
             "layout_type": layout_type,
             "width_metatiles": width,
             "height_metatiles": height,
