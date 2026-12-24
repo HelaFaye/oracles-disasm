@@ -116,12 +116,12 @@ The current conformance tests are
 `tools/twinrova/test_mesh_contract.py` and Picori's
 `tools/tests/test_vox_mesh_contract.py`. Their assertion bodies are
 byte-identical. Twinrova branch-head workflow run
-[#49](https://github.com/HelaFaye/oracles-disasm/actions/runs/51640901837)
-passed on commit `2a7e858f85974789d53381ae45cd6d24f997cfe4`, with the source
-audit and all 26 tests passing. The Picori six-test projection/mesh workflow
+[#55](https://github.com/HelaFaye/oracles-disasm/actions/runs/51641849703)
+passed on commit `37f574a148192b55601f49fcd702a25cb8a643a9`, with the source
+audit and all 26 tests passing. Picori's six-test projection/mesh workflow
 [#11](https://github.com/HelaFaye/tmc/actions/runs/51640793127) passed on
 commit `65de42e898057d229c8f0ff134c0b13b0f413f40`; the subsequent Picori
-commit only added documentation of the already-fixed test import failure.
+commit recorded the already-fixed test import failure.
 
 ## Tests and limitations
 
