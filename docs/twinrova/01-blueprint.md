@@ -88,13 +88,29 @@ Keep each stage independently inspectable:
 6. **Mesh and review.** Convert accepted Oracle surface fields through the
    game-neutral shared mesh primitive, then review the original GBC view and
    fixed turned views separately.
-   Review the original game camera and fixed turned views side by side.
+   
 7. **Runtime, later.** Only after static room geometry is reliable should a
    runtime renderer, dynamic actors, camera controls, or VR integration be
    designed.
 
 Do not collapse these stages into one script that silently guesses missing
 graphics or room state.
+
+## Shared mesh and optional relief contract
+
+The current reusable code is limited to Picori's
+`tools/vox/mesh.py` primitive, vendored as `tools/twinrova/mesh.py` at the
+exact reviewed commit/blob recorded in `tools/twinrova/NOTICE.md`. Matching
+ROM-free conformance tests live in both repositories; their assertion bodies
+must remain identical. See [03 — Shared geometry base](03-shared-geometry-base.md).
+
+Per-object relief is a future, default-off presentation layer with a global
+master toggle and independent stable-object overrides. Keep base geometry
+unchanged and selectable; relief may not alter collision, traversal, room
+state, source measurements, or original-image reconstruction. This is not
+implemented. Twinrova must first pass original 2D room-image parity and
+accept Oracle-specific object geometry before a relief implementation can be
+validated.
 
 ## Projection and geometry acceptance
 
