@@ -143,6 +143,29 @@ explicit numeric value from 0 through 3. Group 0's `default` is taken from the
 room's pack entry and the season lookup table. The `out/` path is ignored by
 Git and remains local.
 
+
+## Shared geometry adapter boundary
+
+The shared Picori primitive accepts only a solved two-dimensional base-height
+and rise field plus independent world/picture origins and an optional
+`open_` closure mask. It emits textured quad geometry; it does not decode
+Oracle layouts, select seasonal graphics, interpret GBC attributes, classify
+collision, identify objects, or solve heights. See
+[03 — Shared geometry base](03-shared-geometry-base.md) for its exact pinned
+source and mirrored conformance tests.
+
+The current room decoder emits a source manifest, not a rendered image or a
+solved geometry field. Do not feed its raw collision bytes directly to
+`mesh.build`. First reconstruct and verify the original GBC room image,
+classify collision and visual surfaces from Oracle data, establish stable
+Oracle object/template identities, and solve Oracle-specific heights and
+rises. Preserve all room-state dimensions in those identities.
+
+Any future relief flag/profile is presentation metadata keyed by a stable
+Oracle object identity. It must be separate from the source-state key and
+collision model; disabled relief must select the exact accepted base mesh.
+There is no relief schema or implementation yet.
+
 ## First source-audit command
 
 ```sh
