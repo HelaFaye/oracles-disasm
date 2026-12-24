@@ -19,3 +19,6 @@
 .wla*
 *.bak
 *.pyc
+/tools/twinrova/out/
+/tools/twinrova/review/
+/tools/twinrova/cache/
