@@ -36,7 +36,8 @@
 - The initial decoder CI run exposed the room filename prefix bug. That was
   corrected; the subsequent run passed all 18 tests.
 - The subsequent alias-table parsing change has its own regression test.
-  The latest branch-head CI run is recorded in the handoff once complete.
+  [Latest branch-head CI run 51633895360](https://github.com/HelaFaye/oracles-disasm/actions/runs/51633895360)
+  passed on head `3815edd5d639b2076ae25598ef4dbe8472083003`; all 19 tests passed.
 - The real committed room integration test resolves group 0 / room 0x0067 as
   a 10×8 room; room pack 0x14 (decimal 20); default season Spring (0); seasonal
   tileset definition 0; mapping set 0; and room GFX handler 0x09.
