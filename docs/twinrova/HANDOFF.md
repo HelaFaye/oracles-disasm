@@ -209,3 +209,29 @@ parity.
   but not original-image parity or accepted 3D geometry. Do not implement
   relief or a shared object schema until those gates and stable Oracle object
   identities exist.
+
+## Shared object presentation API handoff (2026-12-24)
+
+- Shared mesh primitive remains pinned to Picori
+  `c9427e0ac4266cf7944666989dd3587943e4fbe2` /
+  `f7c8aa9283a95f8bbe58dde815984d2d36584aec`.
+- Shared object presentation module is pinned to Picori
+  `72d19e038dfb55255522d9cfed26f7520546ded3` /
+  `5c8b72b040a179ea9b35a506072a706f34c0e4af`. Vendor copy:
+  `tools/twinrova/object_model.py`; provenance and GPL terms are recorded in
+  `tools/twinrova/test_mesh_provenance.py`, `NOTICE.md`, and `COPYING`.
+- Schema v1 defines `StableObjectIdentity(adapter, key)`,
+  `ObjectPresentation` with required base and optional relief mesh refs,
+  object-level default-off opt-in/profile, and `ScenePresentation` with a
+  default-off master switch. `resolve_mesh` selects relief only when both
+  switches are on and an asset exists; otherwise it selects the base mesh and
+  reports whether the requested relief asset is unavailable.
+- Mirrored ROM-free assertions live in
+  `tools/twinrova/test_object_model.py` and
+  Picori's `tools/tests/test_vox_object_model.py`.
+- This is presentation metadata and asset selection only. No stable Oracle
+  object IDs, relief mesh generation, or relief UI exist yet. Do not create
+  object records from decoder cell indexes or transient viewer labels.
+- The room 0x0067 source manifest remains pre-render. Continue with GFX header
+  parsing/decompression, VRAM tile placement, palette reconstruction, and
+  local GBC image comparison before Oracle geometry or relief work.
