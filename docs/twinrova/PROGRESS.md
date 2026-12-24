@@ -12,13 +12,11 @@
   room-specific tile/GFX handlers.
 - Verified the source corpus: 1,280 small layouts (0x50 bytes), 428 large
   layouts (0xB0 bytes), and 51 paired mapping/collision sets (0x800 / 0x100).
-- Added the ROM-free source audit, six structural tests, and
-  `.github/workflows/twinrova-source-audit.yml`.
-- Vendored Picori's generic mesh core with three synthetic geometry tests;
-  combined suite currently runs nine tests.
-- Vendored Picori's generic `tools/vox/mesh.py` geometry primitive with
-  source commit/blob, GPL-3.0-or-later notice, and license text.
-- Added synthetic mesh tests and pinned the NumPy test dependency.
+- Added the ROM-free source audit and six structural tests.
+- Vendored Picori's generic `tools/vox/mesh.py` surface builder with three
+  synthetic geometry tests, pinned NumPy dependency, source commit/blob,
+  GPL-3.0-or-later notice, and license text.
+- Added `.github/workflows/twinrova-source-audit.yml`.
 - Added the Twinrova blueprint and source-data contract.
 
 ## Verified
