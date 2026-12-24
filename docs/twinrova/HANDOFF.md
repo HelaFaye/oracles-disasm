@@ -4,6 +4,7 @@
 **Branch:** `voxel`  
 **Project:** Oracle of Seasons voxel reconstruction  
 **Last updated:** 2026-12-24
+**Current branch head:** `b7285e9753174ac00c8a75737244b0f8dd93739d`
 
 ## Authority and scope
 
@@ -48,8 +49,11 @@ python3 -m pip install -r tools/twinrova/requirements.txt
 python3 -m unittest discover -s tools/twinrova -p 'test_*.py' -v
 ```
 
-The source audit is ROM-free. It does not establish room image correctness,
-collision semantics, geometry validity, or projection parity.
+Latest CI: [run 51631746415](https://github.com/HelaFaye/oracles-disasm/actions/runs/51631746415) — success, nine tests passed.
+
+The source audit is ROM-free. The mesh tests validate the generic surface
+builder on synthetic arrays. Neither establishes room image correctness,
+Oracle collision semantics, real-room geometry validity, or projection parity.
 
 ## Next steps
 
