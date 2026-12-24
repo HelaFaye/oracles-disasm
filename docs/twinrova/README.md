@@ -42,11 +42,11 @@ matching ROM-free conformance assertions for world/texture origins and UVs,
 raised-surface closure, and the `open_` mask. Twinrova's vendored source is
 pinned and provenance-tested; it is not a runtime dependency on Picori.
 
-Per-object relief (global toggle, independent object overrides, optional
-strength/profile) is a **future, default-off presentation contract**. There is
-no relief UI, object-level relief schema, or validated relief geometry yet.
-The base mesh and game collision/state must remain invariant when relief is
-disabled or enabled.
+The schema-v1 object-presentation model and default-off selector are
+implemented. A scene master toggle and per-object opt-in can select an existing
+derived relief mesh; no relief mesh is generated automatically. There is still
+no relief UI or validated Oracle relief geometry. The base mesh and game
+collision/state must remain invariant when relief is disabled or enabled.
 
 
 The current decoder is a data/state decoder, not yet a graphics renderer.
