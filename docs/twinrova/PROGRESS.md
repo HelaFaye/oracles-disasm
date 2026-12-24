@@ -125,3 +125,26 @@
   passed [workflow run #46](https://github.com/HelaFaye/oracles-disasm/actions/runs/51640657980);
   the Seasons source audit passed and all 26 tests passed.
 - No game-specific semantics or relief implementation was added.
+
+## Documentation alignment sweep (2026-12-24)
+
+- Updated the root guidance to keep Picori's canonical mesh implementation
+  and Twinrova's attributed vendor copy in sync, including the mirrored
+  conformance assertions and their provenance rules.
+- Updated the Twinrova blueprint and source-data contract to distinguish the
+  shared mesh operation from Oracle-owned room decoding, GBC graphics/palette
+  reconstruction, collision semantics, object identities, and projection.
+- Updated the README, shared-base contract, and third-party NOTICE to explain
+  the source pin, mirrored tests, and the not-yet-implemented relief contract.
+- Corrected a duplicated review instruction in the blueprint and maintained
+  the root disassembly README's existing branch index entry for Project Twinrova.
+- Latest pre-handoff documentation head
+  `37f574a148192b55601f49fcd702a25cb8a643a9` passed
+  [Twinrova workflow run #55](https://github.com/HelaFaye/oracles-disasm/actions/runs/51641849703):
+  source audit and all 26 tests passed.
+- Picori's corresponding full README/guide and historical-document cleanup is
+  recorded in its shared geometry contract. Its latest full guide head was
+  still validating when this note was written.
+- No Oracle 2D renderer, accepted room geometry, shared object API, or relief
+  implementation was added. The next Twinrova gate remains 2D parity for
+  Seasons room 0x0067.
