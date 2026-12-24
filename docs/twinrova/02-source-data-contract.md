@@ -112,6 +112,37 @@ Temple Remains' state and Moblin's Keep's companion-dependent variant are
 explicit loader evidence that the same nominal room can have different static
 appearance/tileset state.
 
+## Current decoder slice
+
+`tools/twinrova/room_decoder.py` currently validates one real room-state path:
+Oracle of Seasons group 0, room `0x0067`. It resolves that room's layout,
+assignment byte, room-pack index and default season, the selected four-way
+seasonal tileset record, mapping/collision file pair, simple room-flag-gated
+single-tile changes, and registered room-GFX handler ID. For each of the 80
+metatiles it emits four subtile indices, four attribute bytes, and the
+corresponding collision byte. It records SHA-256 hashes for the source inputs.
+
+The seasonal tileset parser intentionally rejects non-seasonal definitions
+until their eight-byte record path is implemented. The decoder reports but
+does not execute room-GFX handler `0x09` for room `0x0067` (scent-tree graphics),
+nor does it execute assembly-only room-specific tile handlers; a room with an
+uninterpreted tile handler is rejected. It does not yet model global event
+flags, companion variants, GFX-header VRAM upload order, decompression, palette
+hardware conversion, overlays, or animation. This is a deterministic source
+manifest, not a reconstructed image and not a complete runtime state key.
+
+Run the first real-room slice from the repository root:
+
+```sh
+python3 tools/twinrova/room_decoder.py --group 0 --room 0x67 --season default \
+  --output tools/twinrova/out/room-0067.json
+```
+
+`--season` accepts `default`, `spring`, `summer`, `autumn`, `winter`, or an
+explicit numeric value from 0 through 3. Group 0's `default` is taken from the
+room's pack entry and the season lookup table. The `out/` path is ignored by
+Git and remains local.
+
 ## First source-audit command
 
 ```sh
