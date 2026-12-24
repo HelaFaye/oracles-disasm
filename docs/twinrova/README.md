@@ -29,6 +29,19 @@ model will be considered only after the Seasons adapter is established.
 **No Oracle room has been claimed as voxelized yet.** The current checks
 validate source inputs and the generic mesh primitive, not geometry quality.
 
+The shared geometry contract is deliberately limited to Picori's
+height/rise-field-to-textured-quad builder. The two repositories carry
+matching ROM-free conformance assertions for world/texture origins and UVs,
+raised-surface closure, and the `open_` mask. Twinrova's vendored source is
+pinned and provenance-tested; it is not a runtime dependency on Picori.
+
+Per-object relief (global toggle, independent object overrides, optional
+strength/profile) is a **future, default-off presentation contract**. There is
+no relief UI, object-level relief schema, or validated relief geometry yet.
+The base mesh and game collision/state must remain invariant when relief is
+disabled or enabled.
+
+
 The current decoder is a data/state decoder, not yet a graphics renderer.
 It resolves the first real-room slice (group 0, room 0x0067) and writes a
 machine-readable JSON manifest. It reports the room's graphics handler but
@@ -66,6 +79,11 @@ python3 tools/twinrova/source_audit.py
 python3 -m pip install -r tools/twinrova/requirements.txt
 python3 -m unittest discover -s tools/twinrova -p 'test_*.py' -v
 ```
+
+The suite includes the source audit, room decoder, synthetic mesh tests,
+source-provenance checks, and the mirrored shared-mesh conformance vectors.
+The current branch-head source-audit workflow is linked from
+[the handoff](HANDOFF.md).
 
 Generated room images, meshes, captures, and caches belong under the ignored
 `tools/twinrova/out/`, `tools/twinrova/review/`, or
