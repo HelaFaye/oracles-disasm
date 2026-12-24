@@ -1,4 +1,4 @@
-# Project Twinrova third-party source notice
+# Project Twinrova third-party source notices
 
 SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -20,6 +20,21 @@ source adapter, state expansion, projection calibration, and geometry semantics.
 The module keeps its original function contract and is tested with synthetic
 arrays. Changes to the vendored implementation must be marked as local
 modifications and checked against the source revision above.
+
+`object_model.py` is vendored from Project Picori:
+
+- Repository: https://github.com/HelaFaye/tmc
+- Source branch: `vr`
+- Source commit: `72d19e038dfb55255522d9cfed26f7520546ded3`
+- Original path: `tools/vox/object_model.py`
+- Original blob: `5c8b72b040a179ea9b35a506072a706f34c0e4af`
+- Copyright: Copyright (C) 2026 Project Picori contributors
+- License: GNU General Public License v3.0 or later; see [COPYING](COPYING)
+
+This module defines stable adapter-namespaced object presentation records,
+a versioned JSON manifest, and default-off relief asset selection. It does not
+identify game objects, generate meshes, or interpret collision. Keep the
+implementation aligned with the pinned source and its mirrored tests.
 
 The ROM-free shared-contract assertions are mirrored by Picori in
 `tools/tests/test_vox_mesh_contract.py`; Twinrova's copy is
