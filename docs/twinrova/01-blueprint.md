@@ -104,13 +104,14 @@ exact reviewed commit/blob recorded in `tools/twinrova/NOTICE.md`. Matching
 ROM-free conformance tests live in both repositories; their assertion bodies
 must remain identical. See [03 — Shared geometry base](03-shared-geometry-base.md).
 
-Per-object relief is a future, default-off presentation layer with a global
-master toggle and independent stable-object overrides. Keep base geometry
-unchanged and selectable; relief may not alter collision, traversal, room
-state, source measurements, or original-image reconstruction. This is not
-implemented. Twinrova must first pass original 2D room-image parity and
-accept Oracle-specific object geometry before a relief implementation can be
-validated.
+The shared schema-v1 object-presentation selector is implemented with a
+default-off scene master toggle and independent stable-object opt-ins. It only
+selects an already-built relief asset; it does not generate geometry or expose
+a UI. Keep the accepted base mesh unchanged and selectable; relief may not
+alter collision, traversal, room state, source measurements, or original-image
+reconstruction. Twinrova must first pass original 2D room-image parity and
+accept Oracle-specific object geometry before generating or enabling any
+Oracle relief assets.
 
 ## Projection and geometry acceptance
 
