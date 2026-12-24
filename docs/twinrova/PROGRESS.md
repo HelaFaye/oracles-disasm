@@ -136,7 +136,8 @@
   shared mesh operation from Oracle-owned room decoding, GBC graphics/palette
   reconstruction, collision semantics, object identities, and projection.
 - Updated the README, shared-base contract, and third-party NOTICE to explain
-  the source pin, mirrored tests, and the not-yet-implemented relief contract.
+  both pinned shared modules, mirrored tests, the implemented selector, and
+  the still-unimplemented relief generator/UI.
 - Corrected a duplicated review instruction in the blueprint and maintained
   the root disassembly README's existing branch index entry for Project Twinrova.
 - The completed documentation-sweep head
@@ -147,9 +148,9 @@
   `7341d933f0ad2ebb4d4a0004f9ab27d1ab8503e9` passed
   [projection/mesh workflow run #27](https://github.com/HelaFaye/tmc/actions/runs/51642203653):
   all 6 ROM-free tests passed.
-- No Oracle 2D renderer, accepted room geometry, shared object API, or relief
-  implementation was added. The next Twinrova gate remains 2D parity for
-  Seasons room 0x0067.
+- No Oracle 2D renderer, accepted room geometry, Oracle object IDs, relief
+  assets, or relief UI was added. The shared object-presentation API now exists;
+  the next Twinrova gate remains 2D parity for Seasons room 0x0067.
 
 ## Shared object presentation API (2026-12-24)
 
