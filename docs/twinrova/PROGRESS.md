@@ -149,3 +149,27 @@
 - No Oracle 2D renderer, accepted room geometry, shared object API, or relief
   implementation was added. The next Twinrova gate remains 2D parity for
   Seasons room 0x0067.
+
+## Shared object presentation API (2026-12-24)
+
+- Added Picori's canonical schema-v1 object presentation module at
+  `tools/vox/object_model.py`; Twinrova carries the attributed, provenance-
+  checked copy at `tools/twinrova/object_model.py`.
+- Canonical source pin: Picori commit
+  `72d19e038dfb55255522d9cfed26f7520546ded3`, blob
+  `5c8b72b040a179ea9b35a506072a706f34c0e4af`. The exact body is mirrored;
+  Twinrova's provenance test and NOTICE record both mesh and object-model pins.
+- Added `tools/twinrova/test_object_model.py`, mirrored from Picori's
+  `tools/tests/test_vox_object_model.py`. It covers stable namespaced IDs,
+  unique/deterministic manifests, scene master plus per-object opt-in,
+  default-off behavior, and base-mesh fallback with explicit unavailable
+  status when a requested relief asset is absent.
+- Extended Picori's existing projection workflow to include the shared
+  object-model module and test. Twinrova's existing workflow already discovers
+  all `test_*.py` modules under `tools/twinrova/`.
+- This is the second common game-neutral operation, not an object recognizer
+  or geometry generator. Oracle room decoding still has no 2D image parity,
+  stable object identities, accepted base geometry, relief assets, or UI.
+- The selector never modifies collision, traversal, room state, or source
+  measurements. The next Twinrova gate remains original-image reconstruction
+  for Seasons group 0 / room 0x0067, then Oracle-specific object semantics.
