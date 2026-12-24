@@ -1,0 +1,31 @@
+name: Project Twinrova source audit
+
+on:
+  push:
+    branches: [voxel]
+  pull_request:
+    paths:
+      - 'rooms/seasons/**'
+      - 'tileset_layouts/seasons/**'
+      - 'data/seasons/**'
+      - 'code/seasons/**'
+      - 'constants/common/**'
+      - 'tools/twinrova/**'
+      - '.github/workflows/twinrova-source-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-audit:
+    name: ROM-free Seasons source corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Validate committed Seasons inputs
+        run: python3 tools/twinrova/source_audit.py
+      - name: Run structural regression tests
+        run: python3 -m unittest discover -s tools/twinrova -p 'test_*.py' -v
