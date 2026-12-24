@@ -106,3 +106,17 @@
   passed [projection workflow run #5](https://github.com/HelaFaye/tmc/actions/runs/51639151538).
 - The implementation and provenance test are unchanged after the validated
   alignment commit; a subsequent handoff-only update records these results.
+
+## Shared mesh conformance (2026-12-24)
+
+- Added three ROM-free conformance cases to mirror Picori's tests: independent
+  world/texture origins and UV ordering; raised-row back/floor closure; and
+  the `open_` closure mask.
+- Picori counterpart: `tools/tests/test_vox_mesh_contract.py`; Twinrova:
+  `tools/twinrova/test_mesh_contract.py`. The assertions are intentionally
+  mirrored, with only the module import differing.
+- Picori's existing projection workflow was widened to discover
+  `test_vox_*.py` and to trigger when the new test changes. Twinrova's
+  existing discovery pattern already includes the new file.
+- Branch-head CI results are pending; record both exact runs after they
+  complete. No game-specific semantics or relief implementation was added.
