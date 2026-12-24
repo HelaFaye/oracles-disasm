@@ -20,3 +20,8 @@ source adapter, state expansion, projection calibration, and geometry semantics.
 The module keeps its original function contract and is tested with synthetic
 arrays. Changes to the vendored implementation must be marked as local
 modifications and checked against the source revision above.
+
+The ROM-free shared-contract assertions are mirrored by Picori in
+`tools/tests/test_vox_mesh_contract.py`; Twinrova's copy is
+`tools/twinrova/test_mesh_contract.py`. These tests do not alter the source
+pin or imply a runtime dependency. Keep the assertion bodies synchronized.
